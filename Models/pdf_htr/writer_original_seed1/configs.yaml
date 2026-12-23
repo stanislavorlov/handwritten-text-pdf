@@ -1,0 +1,4 @@
+height: 32
+model_path: Models/pdf_htr/writer_original_seed1
+vocab: '!"#&''()*+,-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+width: 128
