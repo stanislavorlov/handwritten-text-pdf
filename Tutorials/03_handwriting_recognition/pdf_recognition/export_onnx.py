@@ -20,7 +20,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))                      # ../model.py
-sys.path.insert(0, os.path.abspath(os.path.join(HERE, "../../..")))   # repository root (mltu)
+sys.path.insert(0, os.path.abspath(os.path.join(HERE, "../../..")))   # repository root (pdfhtr)
 
 
 def main():

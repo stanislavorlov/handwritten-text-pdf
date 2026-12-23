@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from mltu.tensorflow.metrics import CERMetric, WERMetric
+from pdfhtr.tensorflow.metrics import CERMetric, WERMetric
 
 import numpy as np
 import tensorflow as tf

@@ -2,8 +2,8 @@ import cv2
 import typing
 import numpy as np
 
-from mltu.inferenceModel import OnnxInferenceModel
-from mltu.utils.text_utils import ctc_decoder, get_cer
+from pdfhtr.inferenceModel import OnnxInferenceModel
+from pdfhtr.utils.text_utils import ctc_decoder, get_cer
 
 class ImageToWordModel(OnnxInferenceModel):
     def __init__(self, char_list: typing.Union[str, list], *args, **kwargs):
@@ -24,7 +24,7 @@ class ImageToWordModel(OnnxInferenceModel):
 if __name__ == "__main__":
     import pandas as pd
     from tqdm import tqdm
-    from mltu.configs import BaseModelConfigs
+    from pdfhtr.configs import BaseModelConfigs
 
     configs = BaseModelConfigs.load("Models/03_handwriting_recognition/202301111911/configs.yaml")
 

@@ -12,7 +12,7 @@ Before we begin, you will need to have the following software installed:
 
 - Python 3;
 - TensorFlow (We will be using version 2.10 in this tutorial);
-- mltu==0.1.5
+- mltu==0.1.5 (the library this project vendors, renamed `pdfhtr` in this repository; see the top-level README)
 
 ## Dataset collection and preprocessing:
 To simplify all things with dataset downloads and extraction, I wrote a code to do these things for us:
@@ -166,7 +166,7 @@ But if you need more details, here is a script for this train_model function:
 from keras import layers
 from keras.models import Model
 
-from mltu.model_utils import residual_block
+from pdfhtr.model_utils import residual_block
 
 def train_model(input_dim, output_dim, activation='leaky_relu', dropout=0.2):
     
@@ -254,8 +254,8 @@ import cv2
 import typing
 import numpy as np
 
-from mltu.inferenceModel import OnnxInferenceModel
-from mltu.utils.text_utils import ctc_decoder, get_cer
+from pdfhtr.inferenceModel import OnnxInferenceModel
+from pdfhtr.utils.text_utils import ctc_decoder, get_cer
 
 class ImageToWordModel(OnnxInferenceModel):
     def __init__(self, char_list: typing.Union[str, list], *args, **kwargs):
@@ -276,7 +276,7 @@ class ImageToWordModel(OnnxInferenceModel):
 if __name__ == "__main__":
     import pandas as pd
     from tqdm import tqdm
-    from mltu.configs import BaseModelConfigs
+    from pdfhtr.configs import BaseModelConfigs
 
     configs = BaseModelConfigs.load("Models/03_handwriting_recognition/202212290905/configs.yaml")
 

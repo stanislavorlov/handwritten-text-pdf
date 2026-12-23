@@ -32,13 +32,13 @@ def get_version(initpath: str) -> str:
 
 
 setup(
-    name="mltu",
-    version=get_version("mltu/__init__.py"),
+    name="pdfhtr",
+    version=get_version("pdfhtr/__init__.py"),
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://pylessons.com/",
-    author="PyLessons",
-    author_email="pythonlessons0@gmail.com",
+    url="https://github.com/stanislavorlov/handwritten-text-pdf",
+    author="Stanislav Orlov",
+    author_email="",
     install_requires=requirements,
     extras_require={
         "gpu": ["onnxruntime-gpu"],
@@ -47,8 +47,13 @@ setup(
     packages=find_packages(exclude=("*_test.py",)),
     include_package_data=True,
     project_urls={
-        "Source": "https://github.com/pythonlessons/mltu/",
-        "Tracker": "https://github.com/pythonlessons/mltu/issues",
+        "Source": "https://github.com/stanislavorlov/handwritten-text-pdf",
+        "Tracker": "https://github.com/stanislavorlov/handwritten-text-pdf/issues",
+        "Upstream (MLTU)": "https://github.com/pythonlessons/mltu/",
     },
-    description="Machine Learning Training Utilities (MLTU) for TensorFlow and PyTorch",
+    description=(
+        "Handwritten text recognition in scanned PDF documents: page segmentation and a compact "
+        "CRNN recognizer, built on a renamed, modified copy of MLTU (Machine Learning Training "
+        "Utilities) by Rokas Liuberskis, vendored here as the 'pdfhtr' package."
+    ),
 )

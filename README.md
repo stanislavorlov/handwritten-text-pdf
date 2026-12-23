@@ -1,30 +1,44 @@
-# MLTU - Machine Learning Training Utilities
-Machine Learning Training Utilities for <b>TensorFlow 2.*</b> and <b>PyTorch</b> with Python 3
-<p align="center">
-  <img src="https://pylessons.com/media/Tutorials/mltu/machine-learning-training-utilities.png">
-</p>
+# Handwritten Text Recognition in Scanned PDF Documents
 
-# Installation:
-To use MLTU in your own project, you can install it from PyPI:
-```bash
-pip install mltu
-```
-When running tutorials, it's necessary to install mltu for a specific tutorial, for example:
-```bash
-pip install mltu==0.1.3
-```
-Each tutorial has its own requirements.txt file for a specific mltu version. As this project progress, the newest versions may have breaking changes, so it's recommended to use the same version as in the tutorial.
+Code for a compact CRNN recognizer and a classical page-segmentation pipeline that together read
+handwritten text out of scanned PDF pages, evaluated writer-independently on IAM forms. This
+repository holds the code behind the paper *"Handwritten Text Recognition in Scanned PDF
+Documents with a Compact CRNN: Page Segmentation and Writer-Independent Evaluation on IAM
+Forms"* (Orlov, Khlamov, Deineko, Tabakova, Frolov, Trunova).
 
-# Tutorials and Examples can be found on [PyLessons.com](https://pylessons.com/mltu)
-1. [Text Recognition With TensorFlow and CTC network](https://pylessons.com/ctc-text-recognition), code in ```Tutorials\01_image_to_word``` folder;
-2. [TensorFlow OCR model for reading Captchas](https://pylessons.com/tensorflow-ocr-captcha), code in ```Tutorials\02_captcha_to_text``` folder;
-3. [Handwriting words recognition with TensorFlow](https://pylessons.com/handwriting-recognition), code in ```Tutorials\03_handwriting_recognition``` folder;
-4. [Handwritten sentence recognition with TensorFlow](https://pylessons.com/handwritten-sentence-recognition), code in ```Tutorials\04_sentence_recognition``` folder;
-5. [Introduction to speech recognition with TensorFlow](https://pylessons.com/speech-recognition), code in ```Tutorials\05_speech_recognition``` folder;
-6. [Introduction to PyTorch in a practical way](https://pylessons.com/pytorch-introduction), code in ```Tutorials\06_pytorch_introduction``` folder;
-7. [Using custom wrapper to simplify PyTorch models training pipeline](https://pylessons.com/pytorch-introduction), code in ```Tutorials\07_pytorch_wrapper``` folder;
-8. [Handwriting words recognition with PyTorch](https://pylessons.com/handwriting-recognition-pytorch), code in ```Tutorials\08_handwriting_recognition_torch``` folder;
-9. [Transformer training with TensorFlow for Translation task](https://pylessons.com/transformers-training), code in ```Tutorials\09_translation_transformer``` folder;
-10. [Speech Recognition in Python | finetune wav2vec2 model for a custom ASR model](https://youtu.be/h6ooEGzjkj0), code in ```Tutorials\10_wav2vec2_torch``` folder;
-11. [YOLOv8: Real-Time Object Detection Simplified](https://youtu.be/vegL__weCxY), code in ```Tutorials\11_Yolov8``` folder;
-12. [YOLOv8: Customizing Object Detector training](https://youtu.be/ysYiV1CbCyY), code in ```Tutorials\11_Yolov8\train_yolov8.py``` folder;
+## Layout
+
+- `Tutorials/03_handwriting_recognition/` — the CRNN word recognizer (`model.py`, `train.py`,
+  `inferenceModel.py`, `configs.py`) and its training run log (`training/`).
+- `Tutorials/03_handwriting_recognition/pdf_recognition/` — the page pipeline: segmentation,
+  ONNX export, inference, baselines (Kraken, Tesseract) and the IAM-forms evaluation. See its own
+  [README](Tutorials/03_handwriting_recognition/pdf_recognition/README.md) for usage and results.
+- `pdfhtr/` — the training/inference utilities the recognizer is built on (data providers,
+  augmentors, TensorFlow and ONNX model helpers, CTC decoding and CER/WER metrics). This is a
+  vendored, renamed and partly modified copy of the **MLTU** library — see Attribution below.
+- `Datasets/` — IAM word and form archives used for training and evaluation.
+- `Models/` — trained recognizer weights and configs, including the exported ONNX model
+  (`Models/pdf_htr/`) used by the page pipeline.
+- `Tests/` — unit tests for the CER/WER and edit-distance utilities the paper's metrics rely on.
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+pip install -e .
+```
+
+The page pipeline has its own, narrower requirements file:
+`Tutorials/03_handwriting_recognition/pdf_recognition/requirements.txt`.
+
+## Attribution
+
+The recognizer and training utilities in `pdfhtr/` started from **MLTU (Machine Learning
+Training Utilities)** by Rokas Liuberskis (PyLessons), MIT licensed —
+<https://github.com/pythonlessons/mltu>. This fork vendors a modified copy of that library,
+renamed from `mltu` to `pdfhtr` for this project, and adds the PDF page-segmentation and
+evaluation pipeline on top of it. The original MIT license and copyright notice are kept in
+[LICENSE](LICENSE). MLTU is a dependency this work builds on, not part of the paper's own
+contribution; see the paper and
+[`pdf_recognition/README.md`](Tutorials/03_handwriting_recognition/pdf_recognition/README.md)
+for what was added for this work.

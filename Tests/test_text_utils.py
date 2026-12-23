@@ -1,6 +1,6 @@
 import unittest
 
-from mltu.utils.text_utils import edit_distance, get_cer, get_wer 
+from pdfhtr.utils.text_utils import edit_distance, get_cer, get_wer 
 
 class TestTextUtils(unittest.TestCase):
 

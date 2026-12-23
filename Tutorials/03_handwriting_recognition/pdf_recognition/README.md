@@ -121,4 +121,4 @@ an existing text layer is ignored. Accuracy on whole pages is lower than on sing
 segmentation errors (split or merged words, lost punctuation) add to recognition errors:
 `evaluate_iam_forms.py` reports both, so the two sources can be told apart.
 
-Original tutorial and library: Rokas Liuberskis, MLTU (MIT licence).
+Original tutorial and library: Rokas Liuberskis, MLTU (MIT licence), vendored and renamed `pdfhtr` in this repository; see the top-level README for the full attribution.

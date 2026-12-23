@@ -4,15 +4,15 @@ except: pass
 
 from keras.callbacks import EarlyStopping, ModelCheckpoint, ReduceLROnPlateau, TensorBoard
 
-from mltu.preprocessors import ImageReader
-from mltu.transformers import ImageResizer, LabelIndexer, LabelPadding, ImageShowCV2
-from mltu.augmentors import RandomBrightness, RandomRotate, RandomErodeDilate, RandomSharpen
-from mltu.annotations.images import CVImage
+from pdfhtr.preprocessors import ImageReader
+from pdfhtr.transformers import ImageResizer, LabelIndexer, LabelPadding, ImageShowCV2
+from pdfhtr.augmentors import RandomBrightness, RandomRotate, RandomErodeDilate, RandomSharpen
+from pdfhtr.annotations.images import CVImage
 
-from mltu.tensorflow.dataProvider import DataProvider
-from mltu.tensorflow.losses import CTCloss
-from mltu.tensorflow.callbacks import Model2onnx, TrainLogger
-from mltu.tensorflow.metrics import CWERMetric
+from pdfhtr.tensorflow.dataProvider import DataProvider
+from pdfhtr.tensorflow.losses import CTCloss
+from pdfhtr.tensorflow.callbacks import Model2onnx, TrainLogger
+from pdfhtr.tensorflow.metrics import CWERMetric
 
 from model import train_model
 from configs import ModelConfigs
