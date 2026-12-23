@@ -8,11 +8,11 @@ Forms"* (Orlov, Khlamov, Deineko, Tabakova, Frolov, Trunova).
 
 ## Layout
 
-- `Tutorials/03_handwriting_recognition/` — the CRNN word recognizer (`model.py`, `train.py`,
+- `Training/` — the CRNN word recognizer (`model.py`, `train.py`,
   `inferenceModel.py`, `configs.py`) and its training run log (`training/`).
-- `Tutorials/03_handwriting_recognition/pdf_recognition/` — the page pipeline: segmentation,
+- `Training/pdf_recognition/` — the page pipeline: segmentation,
   ONNX export, inference, baselines (Kraken, Tesseract) and the IAM-forms evaluation. See its own
-  [README](Tutorials/03_handwriting_recognition/pdf_recognition/README.md) for usage and results.
+  [README](Training/pdf_recognition/README.md) for usage and results.
 - `pdfhtr/` — the training/inference utilities the recognizer is built on (data providers,
   augmentors, TensorFlow and ONNX model helpers, CTC decoding and CER/WER metrics). This is a
   vendored, renamed and partly modified copy of the **MLTU** library — see Attribution below.
@@ -29,7 +29,7 @@ pip install -e .
 ```
 
 The page pipeline has its own, narrower requirements file:
-`Tutorials/03_handwriting_recognition/pdf_recognition/requirements.txt`.
+`Training/pdf_recognition/requirements.txt`.
 
 ## Attribution
 
@@ -40,5 +40,5 @@ renamed from `mltu` to `pdfhtr` for this project, and adds the PDF page-segmenta
 evaluation pipeline on top of it. The original MIT license and copyright notice are kept in
 [LICENSE](LICENSE). MLTU is a dependency this work builds on, not part of the paper's own
 contribution; see the paper and
-[`pdf_recognition/README.md`](Tutorials/03_handwriting_recognition/pdf_recognition/README.md)
+[`pdf_recognition/README.md`](Training/pdf_recognition/README.md)
 for what was added for this work.
