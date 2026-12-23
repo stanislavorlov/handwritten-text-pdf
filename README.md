@@ -14,8 +14,7 @@ Forms"* (Orlov, Khlamov, Deineko, Tabakova, Frolov, Trunova).
   ONNX export, inference, baselines (Kraken, Tesseract) and the IAM-forms evaluation. See its own
   [README](Training/pdf_recognition/README.md) for usage and results.
 - `pdfhtr/` — the training/inference utilities the recognizer is built on (data providers,
-  augmentors, TensorFlow and ONNX model helpers, CTC decoding and CER/WER metrics). This is a
-  vendored, renamed and partly modified copy of the **MLTU** library — see Attribution below.
+  augmentors, TensorFlow and ONNX model helpers, CTC decoding and CER/WER metrics).
 - `Datasets/` — IAM word and form archives used for training and evaluation.
 - `Models/` — trained recognizer weights and configs, including the exported ONNX model
   (`Models/pdf_htr/`) used by the page pipeline.
@@ -35,8 +34,7 @@ The page pipeline has its own, narrower requirements file:
 
 The recognizer and training utilities in `pdfhtr/` started from **MLTU (Machine Learning
 Training Utilities)** by Rokas Liuberskis (PyLessons), MIT licensed —
-<https://github.com/pythonlessons/mltu>. This fork vendors a modified copy of that library,
-renamed from `mltu` to `pdfhtr` for this project, and adds the PDF page-segmentation and
+<https://github.com/pythonlessons/mltu>. This fork adds the PDF page-segmentation and
 evaluation pipeline on top of it. The original MIT license and copyright notice are kept in
 [LICENSE](LICENSE). MLTU is a dependency this work builds on, not part of the paper's own
 contribution; see the paper and
